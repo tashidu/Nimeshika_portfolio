@@ -1,0 +1,162 @@
+.educationGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.eduCard {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 2.5rem;
+    border: 1px solid var(--gray-200);
+    transition: all 0.3s ease;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.eduCard:hover {
+    border-color: var(--gray-300);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+
+.icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    padding: 1rem;
+    background: var(--gray-100);
+    border-radius: var(--radius-md);
+}
+
+.degree {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.specialization {
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+}
+
+.institution {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.footer {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--gray-200);
+}
+
+.period,
+.result,
+.status {
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.period {
+    background: var(--gray-100);
+    color: var(--text-primary);
+    border: 1px solid var(--gray-200);
+}
+
+.result {
+    background: var(--text-primary);
+    color: white;
+}
+
+.status {
+    background: var(--gray-200);
+    color: var(--text-primary);
+}
+
+.activitiesSection {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 2.5rem;
+    border: 1px solid var(--gray-200);
+    margin-top: 2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.activitiesTitle {
+    font-size: 1.6rem;
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+    text-align: center;
+    position: relative;
+    font-weight: 700;
+}
+
+.activitiesTitle::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: var(--text-primary);
+}
+
+.activitiesList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+.activityItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--gray-100);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    transition: all 0.3s ease;
+    border: 1px solid var(--gray-200);
+}
+
+.activityItem:hover {
+    background: white;
+    transform: translateX(4px);
+    box-shadow: var(--shadow-sm);
+}
+
+.activityIcon {
+    color: var(--text-primary);
+    font-weight: bold;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .educationGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .activitiesList {
+        grid-template-columns: 1fr;
+    }
+
+    .activitiesSection {
+        padding: 2rem 1.5rem;
+    }
+}

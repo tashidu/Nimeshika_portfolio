@@ -1,0 +1,275 @@
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+.container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    padding-right: 2rem;
+}
+
+.greeting {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--gray-100);
+    border-radius: 20px;
+}
+
+.name {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.nameHighlight {
+    display: block;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.title {
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.tagline {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    max-width: 520px;
+}
+
+.cta {
+    margin-bottom: 2rem;
+    padding: 1rem 1.5rem;
+    background: var(--gray-100);
+    border-left: 3px solid var(--text-primary);
+    border-radius: var(--radius-sm);
+}
+
+.ctaText {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    margin: 0;
+}
+
+.buttonGroup {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+}
+
+.stats {
+    display: flex;
+    gap: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--gray-200);
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.statNumber {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.statLabel {
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 500;
+}
+
+.imageSection {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    /* Align image to bottom */
+    justify-content: center;
+    padding-bottom: 0;
+    /* Removed any background that might cause a line */
+}
+
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    height: 90vh;
+    /* Take up most of screen height */
+    overflow: hidden;
+    border-radius: 0;
+    display: flex;
+    align-items: flex-end;
+    /* Align bottom */
+    justify-content: center;
+    /* Ensure no background color here */
+}
+
+.profilePhoto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    /* Keep focus on face/upper body */
+    filter: grayscale(100%) contrast(1.05) brightness(1.05);
+    /* Slight contrast boost to blow out near-whites */
+    transition: filter 0.5s ease;
+    mix-blend-mode: multiply;
+    /* CRITICAL: Blends the image background with the container white background */
+}
+
+/* On hover, bring back color subtly if desired */
+.imageWrapper:hover .profilePhoto {
+    filter: grayscale(0%);
+}
+
+.scrollIndicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-tertiary);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+    z-index: 10;
+}
+
+.mouse {
+    width: 24px;
+    height: 40px;
+    border: 2px solid var(--text-primary);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    padding-top: 6px;
+}
+
+.wheel {
+    width: 3px;
+    height: 6px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    animation: scroll 1.5s ease-in-out infinite;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 4rem 2rem;
+    }
+
+    .content {
+        padding-right: 0;
+        text-align: center;
+    }
+
+    .greeting,
+    .buttonGroup,
+    .stats {
+        justify-content: center;
+    }
+
+    .tagline {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .imageSection {
+        height: 600px;
+        order: -1;
+    }
+
+    .imageWrapper {
+        max-width: 100%;
+        height: 600px;
+    }
+
+    .cta {
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .buttonGroup {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .buttonGroup button {
+        width: 100%;
+    }
+
+    .stats {
+        gap: 2rem;
+        justify-content: center;
+    }
+
+    .imageSection {
+        height: 500px;
+    }
+
+    .imageWrapper {
+        height: 500px;
+    }
+}

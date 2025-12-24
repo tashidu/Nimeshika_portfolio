@@ -1,0 +1,147 @@
+.skillsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.section {
+    width: 100%;
+}
+
+.sectionTitle {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    color: var(--text-primary);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 600;
+}
+
+.titleIcon {
+    font-size: 1.8rem;
+    display: inline-block;
+}
+
+.sectionTitle::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-200);
+    margin-left: 1rem;
+}
+
+.skillsGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.skillTag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    background: white;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.skillTag:hover {
+    background: var(--gray-100);
+    border-color: var(--gray-400);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.skillIcon {
+    font-size: 1.2rem;
+}
+
+.skillName {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    letter-spacing: 0.2px;
+    text-align: center;
+}
+
+.softGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.softSkillCard {
+    padding: 2rem;
+    background: white;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--gray-200);
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.softSkillCard:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--gray-300);
+}
+
+.softSkillIcon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+    padding: 1rem;
+    background: var(--gray-100);
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease;
+}
+
+.softSkillCard:hover .softSkillIcon {
+    background: var(--gray-200);
+}
+
+.softSkillName {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+}
+
+.softSkillDesc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .skillsGrid {
+        gap: 0.6rem;
+    }
+
+    .skillTag {
+        padding: 0.65rem 1rem;
+    }
+
+    .skillIcon {
+        font-size: 1.1rem;
+    }
+
+    .skillName {
+        font-size: 0.9rem;
+    }
+
+    .softGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .skillsContainer {
+        gap: 2rem;
+    }
+}
